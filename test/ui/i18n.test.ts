@@ -9,10 +9,10 @@ import { describe, it, expect } from "vitest";
 const ROOT = resolve(import.meta.dirname, "../..");
 
 /** Every translated catalog. English is the reference the others are checked against. */
-const TRANSLATIONS = ["it", "es"] as const;
+const TRANSLATIONS = ["it", "es", "zh"] as const;
 const catalogName = (locale: string) => `I18N_${locale.toUpperCase()}`;
 
-function loadI18n(locale?: "en" | "it" | "es", navigatorLanguage = "en-US") {
+function loadI18n(locale?: "en" | "it" | "es" | "zh", navigatorLanguage = "en-US") {
   const store = new Map<string, string>();
   const els: any[] = [];
   const makeEl = (attrs: Record<string, string> = {}) => {
@@ -448,6 +448,16 @@ describe("dashboard i18n", () => {
     expect(drifted, "Spanish strings whose placeholders or tags differ from English").toEqual([]);
   });
 
+  it("Chinese keeps the same {placeholders} and HTML tags as English", () => {
+    const { ctx } = loadI18n("en");
+    const en = flattenCatalog(vm.runInContext("I18N_EN", ctx)) as Record<string, string>;
+    const zh = flattenCatalog(vm.runInContext("I18N_ZH", ctx)) as Record<string, string>;
+    const shape = (s: string) =>
+      [...new Set([...s.matchAll(/\{\w+\}|<[^>]+>/g)].map((m) => m[0]))].sort().join(" ");
+    const drifted = Object.keys(en).filter((k) => shape(en[k]) !== shape(zh[k]));
+    expect(drifted, "Chinese strings whose placeholders or tags differ from English").toEqual([]);
+  });
+
   // The parity check above compares key SETS, which is blind to what the keys are
   // WORTH. A key added to I18N_IT as `''` to make parity pass, or pasted across
   // from English untranslated, satisfies it exactly. Both ship as a visibly broken
@@ -472,6 +482,7 @@ describe("dashboard i18n", () => {
       I18N_EN: flattenCatalog(vm.runInContext("I18N_EN", ctx)),
       I18N_IT: flattenCatalog(vm.runInContext("I18N_IT", ctx)),
       I18N_ES: flattenCatalog(vm.runInContext("I18N_ES", ctx)),
+      I18N_ZH: flattenCatalog(vm.runInContext("I18N_ZH", ctx)),
     };
     const blank: string[] = [];
     for (const [name, flat] of Object.entries(catalogs)) {
@@ -953,6 +964,7 @@ describe("dashboard i18n", () => {
       en: flattenCatalog(vm.runInContext("I18N_EN", ctx)),
       it: flattenCatalog(vm.runInContext("I18N_IT", ctx)),
       es: flattenCatalog(vm.runInContext("I18N_ES", ctx)),
+      zh: flattenCatalog(vm.runInContext("I18N_ZH", ctx)),
     };
     const unexpected: string[] = [];
     for (const [locale, flat] of Object.entries(catalogs)) {

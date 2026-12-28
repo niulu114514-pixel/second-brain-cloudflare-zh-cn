@@ -2384,6 +2384,12 @@
         box-shadow: var(--shadow-card);
       }
 
+      /* Four language names are wider than the three-button theme switch, so
+         the language control wraps instead of pushing the row off-screen. */
+      #locale-toggle {
+        flex-wrap: wrap;
+      }
+
       /* T7-E: the loops sheet's "You owe / Owed to you" tabs. Same raised-pill
          language as .theme-toggle above, its only other segmented control. */
       .loops-tabs {
