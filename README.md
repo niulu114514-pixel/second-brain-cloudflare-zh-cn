@@ -2,6 +2,8 @@
   <a href="https://www.thesecondbrain.dev"><img src="https://www.thesecondbrain.dev/logos/sb-lockup.svg" alt="Second Brain" width="400"></a>
 </p>
 
+<p align="center"><strong>简体中文分支</strong> · 面板支持中文 · <a href="README.zh-CN.md">中文说明</a></p>
+
 <p align="center"><strong>One memory for Claude, ChatGPT, Cursor, Codex CLI, and other MCP tools, running in your own Cloudflare account.</strong></p>
 
 <p align="center">
