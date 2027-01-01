@@ -5157,6 +5157,8 @@ const I18N_ZH = {
       one: '{n} 条基于它的记忆现在需要核对。',
       other: '{n} 条基于它的记忆现在需要核对。',
     },
+    hiddenToast:
+      '基于它生成的系统摘要已隐藏，等有足够的关联记忆后会重新生成。基于它生成的系统洞察也已隐藏。',
     historyReplaced: '被 {preview} 取代（有效期至 {until}）',
     historyCurrentAgain: '重新生效：{preview} 被标记为错误',
     historyCurrentAgainDeleted: '重新生效：取代它的记忆已被遗忘',
